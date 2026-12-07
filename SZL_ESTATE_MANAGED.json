@@ -1,0 +1,16 @@
+{
+  "schema": "szl.estate.managed.v1",
+  "source_repo": "https://github.com/szl-holdings/szl-model-inference-lab",
+  "space_id": "SZLHOLDINGS/szl-model-inference-lab",
+  "canonical_source": "github_protected_main",
+  "runtime_target": "huggingface_space",
+  "revision_policy": "deploy and verify an immutable Space revision; record the SHA in the release receipt",
+  "model_policy": "model ID and revision are supplied by SZL_MODEL_ID; no weights are committed to Git",
+  "receipt_policy": "publish health, build, and revision evidence before promotion",
+  "quartet": {
+    "python": "runtime and inference contract",
+    "material_web": "Gradio CSS/HTML presentation layer",
+    "rust": "optional measured performance sidecar; not required by this service",
+    "lean": "optional formal verification sidecar; not required by this service"
+  }
+}
