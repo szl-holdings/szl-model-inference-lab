@@ -41,8 +41,8 @@ class WiringContractTests(unittest.TestCase):
 
     def test_ci_runs_the_contract_and_full_suite(self) -> None:
         workflow = (ROOT / ".github/workflows/ci.yml").read_text()
-        self.assertIn("python -m unittest tests.test_wiring_contract -v", workflow)
-        self.assertIn("python -m unittest discover -s tests -p 'test_*.py' -v", workflow)
+        self.assertIn("python -I -B -m unittest discover -s tests -p 'test_wiring_contract.py' -v", workflow)
+        self.assertIn("python -I -B -m unittest discover -s tests -p 'test_*.py' -v", workflow)
 
 
 if __name__ == "__main__":
