@@ -1,0 +1,38 @@
+name: Contract and runtime CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: inference-lab-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout immutable source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install pinned runtime
+        run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
+      - name: Compile every Python module
+        run: python -I -B -m compileall -q .
+      - name: Verify source and quartet wiring
+        run: python -B -m unittest discover -s tests -p 'test_wiring_contract.py' -v
+      - name: Run contract tests
+        run: python -B -m unittest discover -s tests -p 'test_*.py' -v
