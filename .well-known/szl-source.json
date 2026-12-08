@@ -1,0 +1,15 @@
+{
+  "schema": "szl.github.hf-source-marker/v1",
+  "repository": "szl-holdings/szl-model-inference-lab",
+  "canonical_source": "github_protected_main",
+  "github_alignment_commit": "83838c37e133639d2f9a19782acf74ba3d38b7da",
+  "hf_space": "SZLHOLDINGS/szl-model-inference-lab",
+  "hf_space_revision": "e0ba012dfdd87c1d417bf26b2f317e59f72bb681",
+  "promotion_rule": "receipt-gated; protected main is authoritative",
+  "runtime_checks": [
+    "source_sha_match",
+    "build_receipt",
+    "runtime_health",
+    "inference_smoke"
+  ]
+}
