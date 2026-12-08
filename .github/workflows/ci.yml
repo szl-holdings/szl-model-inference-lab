@@ -33,6 +33,6 @@ jobs:
       - name: Compile every Python module
         run: python -I -B -m compileall -q .
       - name: Verify source and quartet wiring
-        run: python -I -B -m unittest discover -s tests -p 'test_wiring_contract.py' -v
+        run: python -B -m unittest discover -s tests -p 'test_wiring_contract.py' -v
       - name: Run contract tests
-        run: python -I -B -m unittest discover -s tests -p 'test_*.py' -v
+        run: python -B -m unittest discover -s tests -p 'test_*.py' -v
