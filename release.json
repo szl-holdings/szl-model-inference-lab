@@ -1,0 +1,32 @@
+{
+  "schema": "szl.space-source-release/v1",
+  "release_id": "brain13-1d3960c-controller-9f227f6-atlas-d7b08cde",
+  "source_files": {
+    ".dockerignore": "dba1fb4c6538a44cd8d7e77f133af90a8e7927d3dee23f8694fe6d867238333c",
+    "Dockerfile": "9750d8e6f8ba36f96cb77afebb5ec121760aad9ade07d921e36e98b1efe6b45a",
+    "LICENSE": "0a41cda63c0751e5cdb240864525fc8bf29b2d3f2cb5c6406b9bae97f1e1407b",
+    "README.md": "89d7b1c755cbff0609e7cf659fbfc190c168949903655d265c7b2bfcd30e39ae",
+    "app.py": "ff22dd3e15d0d8235e42f986a4be5c9aa1ca5b32ea1828e47fa6bd702514f426",
+    "app_governed.py": "f148a48f567d9bdf96b12358ebac6ac1a130be1692ec5f047def82b602a1e47c",
+    "download_artifacts.py": "aa9f98b3d19753953864beae167b5e74872270c880e78430bb345a5f06b4ef36",
+    "formula_atlas/formula-atlas.v1.json": "765b9e5c9dd8d4fc5c7518a5b2f70cd6008918591cfa5edfc9868453cb30b7a2",
+    "formula_atlas/source-formula-ledger-corpus.json": "c0b6dfee3233097307c518a57c076e5ba3ea9013f34ab454bef92aeddf0f3634",
+    "formula_atlas_contract.py": "a3976d4b341672cc3f9a8c577fbb20d4c8b55797c99a8fa8ec896def56a3aeba",
+    "public_transcript_export.py": "1669cfe1b6998c63cd1b1e47612741c0926b06387df6f42e2963a82db7052da3",
+    "requirements.txt": "3f1d12b5850fed5d42e69313060c40df26c6f062a6182c140aea28fc6506c542",
+    "szl/SOURCE.json": "b243c96a93ab5b78e8093ae08e098ce051c8f61b6e45b90a9ebdce32fba36924",
+    "szl/logos/szl_favicon.svg": "4b154f0de21f71b111bde98bc564ddeef082d888d44f0b50b5a5247e3badf190",
+    "szl/szl-design-system.css": "fc1706e3cc3cab6027317d108f1d6fe5b6e3bdddfee483f04e44f3b078f7f89a",
+    "tests/test_app.py": "1bc4d10e8385f913b217bda47dd935bfe6b46fc2afd53192bff63a8f9a3a55e7",
+    "tests/test_governed_app.py": "d6aedbf0b79af91e300e253a8f36ac5a05b29f434b7ad1823f91f36fb9d71cd8",
+    "tests/test_formula_atlas_contract.py": "fdb4a12ae157bab2dcd779af7a3e0f3fb76abc24f9d10e9a6c1d30d86c770576",
+    "verify_execution_record.py": "7f6a1052cda52b862fab2cb897d84ed271d938bb19bf505cf45a9dfde20c22c2",
+    "verify_governed_live.py": "868ce65a1a61354ff55b160af0588855220c3cad4b32d22f4ec4af002a1d5595",
+    "inference/__init__.py": "acf8a32272f7bf80efae0a66be380a5a1e18134dbc6d9a5eea55494fc8b9c81e",
+    "inference/control_plane.v1.json": "d3590367baa98b795ea8ac115d4a1cdb3fab7abfe9cd3d8650618a611c0e8d2e",
+    "inference/governed_inference.py": "180f7814f34c7bd2d1d38b46812baa51aef0242f587b8ffe9bdde92edeb47c30",
+    "inference/production.py": "1fb7b74670e600dfcfd8a4ad1a11ca4fbf848022c57e4d7ed2edbf70f7f85bf6",
+    "inference/production_control_plane.v2.json": "c8074af98157b8fe638e4e5aff500c837430044da1a4e124514bf7e93a86bb9a",
+    "inference/validate_control_plane.py": "ffc9a70f4f673f0c3327bc27b2efa6b6c23ca9d88676824d858c541a8746a6cc"
+  }
+}

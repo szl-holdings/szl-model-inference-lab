@@ -1,0 +1,12 @@
+{
+  "schema": "szl.github.source-alignment.v1",
+  "repository": "szl-holdings/szl-model-inference-lab",
+  "canonical_source": "github_protected_main",
+  "hf_space": "SZLHOLDINGS/szl-model-inference-lab",
+  "hf_baseline_revision": "e0ba012dfdd87c1d417bf26b2f317e59f72bb681",
+  "alignment_rule": "GitHub protected main is canonical; HF Space is promoted from an immutable GitHub revision",
+  "verification": {
+    "required": ["source_sha_match", "build_receipt", "runtime_health", "inference_smoke"],
+    "promotion": "receipt-gated"
+  }
+}
