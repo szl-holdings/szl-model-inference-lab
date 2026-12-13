@@ -8,6 +8,7 @@ import json
 import math
 import os
 import random
+import re
 import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -17,6 +18,11 @@ import numpy as np
 
 MODEL_DEFAULT = "facebook/dinov3-vits16-pretrain-lvd1689m"
 REVISION_REQUIRED = ""
+REVISION_PATTERN = re.compile(r"^[0-9a-f]{40}$")
+
+
+def _is_valid_revision(revision: str) -> bool:
+    return bool(REVISION_PATTERN.fullmatch(revision.strip()))
 
 
 @dataclass(frozen=True)
@@ -61,6 +67,10 @@ class QualificationConfig:
     min_recall_at_5: float = 0.80
     min_determinism_cosine: float = 0.999
     max_samples: int = 10_000
+
+    def __post_init__(self) -> None:
+        if self.batch_size <= 0:
+            raise ValueError("batch_size must be a positive integer")
 
 
 @dataclass
@@ -116,8 +126,10 @@ def validate_manifest(samples: Sequence[Sample], *, max_samples: int = 10_000) -
             errors.append(f"row {idx} has an empty group")
         if not sample.image.strip():
             errors.append(f"row {idx} has an empty image path")
-    sample_ids = [sample.sample_id for sample in samples]
-    duplicates = sorted({item for item in sample_ids if sample_ids.count(item) > 1})
+    sample_counts: dict[str, int] = {}
+    for sample in samples:
+        sample_counts[sample.sample_id] = sample_counts.get(sample.sample_id, 0) + 1
+    duplicates = sorted(item for item, count in sample_counts.items() if count > 1)
     if duplicates:
         errors.append("duplicate sample_id values: " + ", ".join(duplicates[:10]))
     groups_by_split: dict[str, set[str]] = {}
@@ -230,13 +242,15 @@ def evaluate_embeddings(
         "macro_f1": macro_f1 >= config.min_macro_f1,
         "recall_at_5": recall5 >= config.min_recall_at_5,
         "determinism": metrics["determinism_cosine"] >= config.min_determinism_cosine,
+        "revision": revision_valid,
     }
     warnings: list[str] = []
-    if not config.revision or len(config.revision) != 40:
-        warnings.append("model revision is not pinned to a 40-character Hub commit")
+    revision_valid = _is_valid_revision(config.revision)
+    if not revision_valid:
+        warnings.append("model revision is not pinned to a 40-character lowercase hexadecimal Hub commit")
     if any(sample.modality == "unknown" for sample in samples):
         warnings.append("some rows omit modality metadata")
-    status = "PASS" if all(gates.values()) and config.revision else "HOLD"
+    status = "PASS" if all(gates.values()) else "HOLD"
     receipt = {
         "schema": "szl.microscopy.dinov3.qualification/v1",
         "model_id": model_id,
@@ -323,8 +337,8 @@ def extract_dinov3_embeddings(
     config: QualificationConfig,
 ) -> tuple[np.ndarray, float]:
     """Extract normalized CLS embeddings and repeat-pass determinism."""
-    if not config.revision or len(config.revision) != 40:
-        raise ValueError("real qualification requires --revision with a 40-character Hub commit")
+    if not _is_valid_revision(config.revision):
+        raise ValueError("real qualification requires --revision with a 40-character lowercase hexadecimal Hub commit")
     torch, Image, AutoImageProcessor, AutoModel = _import_dinov3()
     device = _device_name(config.device, torch)
     processor = AutoImageProcessor.from_pretrained(config.model_id, revision=config.revision)
@@ -373,6 +387,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     else:
         if not args.manifest:
             raise SystemExit("--manifest is required unless --self-test is used")
+        if args.batch_size <= 0:
+            raise SystemExit("--batch-size must be a positive integer")
         samples = load_manifest(args.manifest)
         config = QualificationConfig(
             model_id=args.model_id,
