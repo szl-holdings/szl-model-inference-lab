@@ -236,6 +236,7 @@ def evaluate_embeddings(
         "determinism_cosine": float(determinism_cosine if determinism_cosine is not None else 0.0),
     }
     overlap = _group_overlap(samples)
+    revision_valid = _is_valid_revision(config.revision)
     gates = {
         "group_disjoint": not overlap,
         "knn_accuracy": accuracy >= config.min_knn_accuracy,
@@ -245,7 +246,6 @@ def evaluate_embeddings(
         "revision": revision_valid,
     }
     warnings: list[str] = []
-    revision_valid = _is_valid_revision(config.revision)
     if not revision_valid:
         warnings.append("model revision is not pinned to a 40-character lowercase hexadecimal Hub commit")
     if any(sample.modality == "unknown" for sample in samples):
