@@ -35,7 +35,7 @@
     "microscopy/requirements.txt": "cbc839dac545a78a7ae163468a1fca49822aeb9ac8ec34a4eb9814d72e17f91d",
     "microscopy/README.md": "3a25e5faf63fcd6cde8ca3b568c1510e9819f0e1482e0e83b293d325e855838c",
     "microscopy/service.py": "6e2df04126d0887dc71a0197b595885b9bbf5858f533d928a15b4e528438e80c",
-    "microscopy/Dockerfile": "2274a7ce675aa94fcf87c363aaf45a7e41767b493010ee61d8a9b5e3593a431c",
+    "microscopy/Dockerfile": "190ee21e4fc86b31b073fbf6be8641698cbf9ffc94ce620a4a85b2a7ba2b0311",
     "tests/test_microscopy_qualification.py": "8204efa73838b566bbd3cb34592e3067ec379c0efe144de6158eb4e692dcc136",
     ".github/workflows/dinov3-microscopy.yml": "1439467e5b2ced0593eca55cf292555d55db8a033f39939d5aaabddd204249d3",
     "microscopy/receipts/dinov3-vits16-smoke.json": "d23feac1b7da001e7cb6263c11b846bb5221385e5043d68b63b6d78b96d752c5"
