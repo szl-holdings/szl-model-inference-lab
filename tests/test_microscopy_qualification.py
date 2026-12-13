@@ -1,4 +1,4 @@
-from microscopy.qualification import QualificationConfig, Sample, evaluate_embeddings, run_self_test, validate_manifest
+from microscopy.qualification import Sample, evaluate_embeddings, run_self_test, validate_manifest
 import numpy as np
 
 
@@ -20,8 +20,8 @@ def test_group_leakage_is_rejected():
 
 def test_score_requires_pinned_revision_for_green():
     samples = [
-        Sample("a.png", "a", "train", "patient-1"),
-        Sample("b.png", "a", "test", "patient-2"),
+        Sample("a.png", "a", "train", "patient-1", sample_id="train-a"),
+        Sample("b.png", "a", "test", "patient-2", sample_id="test-b"),
     ]
     embeddings = np.asarray([[1.0, 0.0], [1.0, 0.0]], dtype=np.float32)
     result = evaluate_embeddings(samples, embeddings, determinism_cosine=1.0)
