@@ -1,0 +1,33 @@
+{
+  "schema": "szl.microscopy.dinov3.qualification.receipt/v1",
+  "qualification_level": "pipeline_smoke_only",
+  "dataset_scope": "synthetic_microscopy_like_tiles",
+  "model_id": "facebook/dinov3-vits16-pretrain-lvd1689m",
+  "model_revision": "114c1379950215c8b35dfcd4e90a5c251dde0d32",
+  "runtime": {
+    "provider": "huggingface_jobs",
+    "job_id": "6b1e41a683f78225c4a234dd",
+    "flavor": "t4-small",
+    "cuda": true,
+    "embedding_dimensions": 384
+  },
+  "sample_count": 12,
+  "splits": {"train": 8, "test": 4},
+  "group_overlap": [],
+  "metrics": {
+    "knn_accuracy": 1.0,
+    "macro_f1": 1.0,
+    "recall_at_5": 1.0,
+    "determinism_cosine": 1.0
+  },
+  "gates": {
+    "group_disjoint": true,
+    "knn_accuracy": true,
+    "macro_f1": true,
+    "recall_at_5": true,
+    "determinism": true
+  },
+  "status": "PASS",
+  "receipt_sha256": "a32b2999239469e2c17c03f9be255980e28ac47639df5ce9ccb2a6517bec6ff0",
+  "evidence_boundary": "This receipt verifies the extraction and scoring path on generated synthetic tiles. It is not evidence of clinical performance or qualification on a real SZL dataset."
+}
