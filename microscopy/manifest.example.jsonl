@@ -1,0 +1,2 @@
+{"sample_id":"patient-001-tile-0001","image":"data/tiles/patient-001/tile-0001.png","label":"tumor","split":"train","group":"patient-001","modality":"brightfield","stain":"H&E","magnification":"20x"}
+{"sample_id":"patient-002-tile-0001","image":"data/tiles/patient-002/tile-0001.png","label":"normal","split":"test","group":"patient-002","modality":"brightfield","stain":"H&E","magnification":"20x"}
