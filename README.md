@@ -29,6 +29,10 @@ Try a bounded CPU prompt and inspect the pinned model identity, source revision 
 
 [Explore in Command Lab](https://huggingface.co/spaces/SZLHOLDINGS/szl-command-lab) · [Build](https://github.com/szl-holdings/szl-forge) · [Evidence](https://github.com/szl-holdings/szl-forge/blob/bed8adf0e91f1506b81c8c27def6c9ca5aa7655e/spaces/szl-model-inference-lab/README.md)
 
+## Scope and data boundary
+
+The demonstration is public, zero-secret, bounded, and CPU-based, and serves one exact GGUF revision. Its clinical status is UNKNOWN; the excerpt does not establish that it is not a clinical tool. Its accepted data types are UNKNOWN.
+
 ## Before you use it
 
 - The demonstration serves one exact GGUF revision and does not qualify other model artifacts.
@@ -185,6 +189,14 @@ persist raw prompts or model outputs; platform or network logging outside this
 source is not asserted.
 
 Example request:
+
+## What this is NOT
+
+- It does not train, promote, authorize, or certify the model.
+- It serves one exact GGUF revision and does not qualify other model artifacts.
+- Its output receipts are unsigned.
+- Transport availability, a provider request, and inference readiness remain separate.
+- The visual loom is a conceptual map; the status strip and linked endpoints report the live state.
 
 ```bash
 curl https://szlholdings-szl-model-inference-lab.hf.space/api/v3/governed-infer \
