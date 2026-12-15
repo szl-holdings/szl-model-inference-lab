@@ -222,7 +222,7 @@ OpenAI-compatible client cannot silently reach an ungoverned generation path.
 Space source: Apache-2.0, copyright SZL HOLDINGS LLC.
 
 - Runtime model: [SZL-Khipu-1.5B-GGUF](https://huggingface.co/SZLHOLDINGS/SZL-Khipu-1.5B-GGUF), Apache-2.0.
-- Fine-tuned model: [SZL-Khipu-1.5B-BrainNavigator](https://huggingface.co/SZLHOLDINGS/SZL-Khipu-1.5B-BrainNavigator), Apache-2.0.
+- Fine-tuned model: [SZL-Khipu-1.5B-BrainNavigator](https://huggingface.co/SZLHOLDINGS/SZL-Khipu-1.5B), Apache-2.0.
 - Base model: [Qwen2.5-1.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct), Apache-2.0.
 - Inference binding: [llama-cpp-python v0.3.21](https://github.com/abetlen/llama-cpp-python/releases/tag/v0.3.21), MIT; CPU wheel URL and SHA-256 are pinned in `requirements.txt`.
 
