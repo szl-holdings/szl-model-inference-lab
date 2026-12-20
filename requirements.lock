@@ -1,0 +1,151 @@
+annotated-doc==0.0.4
+    # via
+    #   -r requirements.txt
+    #   fastapi
+annotated-types==0.7.0
+    # via
+    #   -r requirements.txt
+    #   pydantic
+anyio==4.14.2
+    # via
+    #   -r requirements.txt
+    #   httpx
+    #   starlette
+    #   watchfiles
+certifi==2026.10.19
+    # via
+    #   -r requirements.txt
+    #   httpcore
+    #   httpx
+cffi==2.1.0
+    # via
+    #   -r requirements.txt
+    #   cryptography
+click==8.4.2
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+    #   uvicorn
+colorama==0.4.6
+    # via
+    #   click
+    #   tqdm
+cryptography==50.0.0
+    # via -r requirements.txt
+diskcache==5.6.3
+    # via
+    #   -r requirements.txt
+    #   llama-cpp-python
+fastapi==0.139.0
+    # via
+    #   -r requirements.txt
+    #   szl-second-brain
+filelock==4.3.0
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+fsspec==2026.6.0
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+h11==0.16.0
+    # via
+    #   -r requirements.txt
+    #   httpcore
+    #   uvicorn
+hf-xet==1.5.1
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+httpcore==1.0.9
+    # via
+    #   -r requirements.txt
+    #   httpx
+httptools==0.9.0
+    # via uvicorn
+httpx==0.28.1
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+huggingface-hub==1.23.0
+    # via -r requirements.txt
+idna==3.18
+    # via
+    #   -r requirements.txt
+    #   anyio
+    #   httpx
+jinja2==3.1.6
+    # via
+    #   -r requirements.txt
+    #   llama-cpp-python
+llama-cpp-python @ https://github.com/abetlen/llama-cpp-python/releases/download/v0.3.21/llama_cpp_python-0.3.21-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl#sha256=d9d4e0cc1a7f779dd224d0e07ac8ea793a58b345723ba90cd68ee20acf85ad68
+    # via -r requirements.txt
+markupsafe==3.0.3
+    # via
+    #   -r requirements.txt
+    #   jinja2
+numpy==2.4.6
+    # via
+    #   -r requirements.txt
+    #   llama-cpp-python
+packaging==26.2
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+pycparser==3.0
+    # via
+    #   -r requirements.txt
+    #   cffi
+pydantic==2.13.4
+    # via
+    #   -r requirements.txt
+    #   fastapi
+pydantic-core==2.46.4
+    # via
+    #   -r requirements.txt
+    #   pydantic
+python-dotenv==1.2.4
+    # via uvicorn
+pyyaml==6.0.3
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+    #   uvicorn
+starlette==1.3.1
+    # via
+    #   -r requirements.txt
+    #   fastapi
+szl-forge-inference @ https://github.com/szl-holdings/szl-forge/archive/9f227f6a10dac178b29130c742c98451b6ed8391.tar.gz
+    # via -r requirements.txt
+szl-nemo @ https://github.com/szl-holdings/szl-nemo/archive/810231a531188bb569e3faa17396386eb0a5e260.tar.gz
+    # via -r requirements.txt
+szl-second-brain @ https://github.com/szl-holdings/szl-second-brain/archive/1d3960c69235f117b7ec2b5ea97472f81fb588f5.tar.gz
+    # via -r requirements.txt
+tqdm==4.68.4
+    # via
+    #   -r requirements.txt
+    #   huggingface-hub
+typing-extensions==4.16.0
+    # via
+    #   -r requirements.txt
+    #   anyio
+    #   fastapi
+    #   huggingface-hub
+    #   llama-cpp-python
+    #   pydantic
+    #   pydantic-core
+    #   starlette
+    #   typing-inspection
+typing-inspection==0.4.2
+    # via
+    #   -r requirements.txt
+    #   fastapi
+    #   pydantic
+uvicorn==0.51.0
+    # via
+    #   -r requirements.txt
+    #   szl-second-brain
+watchfiles==1.3.0
+    # via uvicorn
+websockets==17.4
+    # via uvicorn
