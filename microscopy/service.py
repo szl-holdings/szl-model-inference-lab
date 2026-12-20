@@ -9,7 +9,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from .qualification import MODEL_DEFAULT, REVISION_REQUIRED, _import_dinov3, _device_name
+from .qualification import MODEL_DEFAULT, REVISION_REQUIRED, _device_name, _import_dinov3, _is_valid_revision
 
 
 class EmbeddingRequest(BaseModel):
@@ -38,8 +38,8 @@ class DinoRuntime:
         self._lock = threading.Lock()
 
     def load(self) -> None:
-        if not self.revision or len(self.revision) != 40:
-            self.error = "DINO_MODEL_REVISION must be a 40-character Hub commit"
+        if not _is_valid_revision(self.revision):
+            self.error = "DINO_MODEL_REVISION must be a 40-character lowercase hexadecimal Hub commit"
             return
         try:
             torch, _, AutoImageProcessor, AutoModel = _import_dinov3()
@@ -67,7 +67,9 @@ class DinoRuntime:
             batch = {key: value.to(self.device) for key, value in batch.items()}
             hidden = self.model(**batch).last_hidden_state
             cls = torch.nn.functional.normalize(hidden[:, 0], dim=-1)[0]
-            patches = hidden[:, 1:] if request.return_patch_tokens else None
+            register_tokens = int(getattr(getattr(self.model, "config", None), "num_register_tokens", 0) or 0)
+            patch_start = 1 + max(0, register_tokens)
+            patches = hidden[:, patch_start:] if request.return_patch_tokens else None
             patch_tokens = patches[0].detach().cpu().tolist() if patches is not None else None
         return EmbeddingResponse(
             sample_id=request.sample_id,
