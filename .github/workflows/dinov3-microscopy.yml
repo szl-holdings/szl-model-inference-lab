@@ -5,6 +5,7 @@ on:
     paths:
       - "microscopy/**"
       - "tests/test_microscopy_qualification.py"
+      - "scripts/microscopy_runtime_smoke.py"
       - ".github/workflows/dinov3-microscopy.yml"
   push:
     branches:
@@ -12,6 +13,7 @@ on:
     paths:
       - "microscopy/**"
       - "tests/test_microscopy_qualification.py"
+      - "scripts/microscopy_runtime_smoke.py"
       - ".github/workflows/dinov3-microscopy.yml"
   workflow_dispatch:
 
@@ -34,3 +36,33 @@ jobs:
       - run: python -m pip install --upgrade pip "numpy>=1.26,<3" pytest
       - run: python -m pytest -q tests/test_microscopy_qualification.py
       - run: python -m microscopy.qualification --self-test
+
+  dependency-api-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12"]
+    env:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      CUDA_VISIBLE_DEVICES: ""
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install CPU compatibility floor
+        run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0 torchvision==0.21.0
+      - name: Install microscopy dependencies
+        run: python -m pip install -r microscopy/requirements.txt fastapi==0.139.0 uvicorn==0.51.0
+      - name: Check dependency consistency
+        run: python -m pip check
+      - name: Exercise real APIs with local synthetic fixtures
+        run: python -B scripts/microscopy_runtime_smoke.py

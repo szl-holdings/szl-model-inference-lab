@@ -12,9 +12,28 @@ This package qualifies a frozen Meta DINOv3 encoder for a microscopy tile worklo
 
 ## Run the deterministic CI self-test
 
+Use Python 3.11 or newer in a dedicated microscopy environment. The main
+inference application's root requirements retain a separate Hub dependency
+line and must not be combined with this environment. Microscopy pins
+Transformers 5.25.0 so dependency updates start from a known version; its
+Hub 2.x, Torch 2.6+, vision and Safetensors requirements are declared together.
+
 ```bash
 python -m microscopy.qualification --self-test
 ```
+
+The metric self-test uses NumPy and does not check the model library APIs.
+The separate dependency API job installs the actual microscopy requirements
+and runs `python -B scripts/microscopy_runtime_smoke.py` on Python 3.11 and
+3.12 with a CPU Torch 2.6 / Torchvision 0.21 compatibility fixture. It creates
+a tiny untrained local DINOv3 model and synthetic images, forbids network
+connections during the tests, and exercises processor loading, the service's
+embedding path, register-token exclusion and qualification extraction.
+It downloads no pretrained weights and performs no training or GPU work.
+
+Passing this smoke test qualifies the exercised library APIs only. It does
+not qualify the CUDA container, a gated pretrained model, a real microscopy
+dataset, model quality or production deployment. Those gates remain separate.
 
 ## Run on a real microscopy manifest
 
