@@ -32,12 +32,13 @@
     "microscopy/qualification.py": "65889ee314d0c3378711418c77ccaa43d4a8977c251b5e75c08eba426b34cb8a",
     "microscopy/manifest.example.jsonl": "07fb02d3c2f81c71b6dd7873ea7681e716ff3b650c60665a6f905181caed700d",
     "microscopy/manifest.schema.json": "56ee994c77f85475faafbc18f64b58f2d3c241cd53f47a22c2ba6107eae33203",
-    "microscopy/requirements.txt": "cbc839dac545a78a7ae163468a1fca49822aeb9ac8ec34a4eb9814d72e17f91d",
-    "microscopy/README.md": "3a25e5faf63fcd6cde8ca3b568c1510e9819f0e1482e0e83b293d325e855838c",
+    "microscopy/requirements.txt": "6b1a4b3fa5643379f1fbd769ed708b94d70cfff964d765dd85119d272bc09c60",
+    "microscopy/README.md": "f85deca8cdc60f39a767b7ddade83ed4632755004f73f656786d0c5a23196fd1",
     "microscopy/service.py": "022904c0a3cb5091bd1acd80023f15c43d4c4fa2cc1839b41c8b3899a4835712",
     "microscopy/Dockerfile": "190ee21e4fc86b31b073fbf6be8641698cbf9ffc94ce620a4a85b2a7ba2b0311",
     "tests/test_microscopy_qualification.py": "8ec92b43bcedc38bae5f72ff703e8624fb31a2fad83d28c0c1c8a13f1d4bac3b",
-    ".github/workflows/dinov3-microscopy.yml": "1439467e5b2ced0593eca55cf292555d55db8a033f39939d5aaabddd204249d3",
-    "microscopy/receipts/dinov3-vits16-smoke.json": "d23feac1b7da001e7cb6263c11b846bb5221385e5043d68b63b6d78b96d752c5"
+    ".github/workflows/dinov3-microscopy.yml": "f8a93ea4c8da6be41ec49dc1a68ae4fdfaa296b18bac2b59a40a98559a6ce817",
+    "microscopy/receipts/dinov3-vits16-smoke.json": "d23feac1b7da001e7cb6263c11b846bb5221385e5043d68b63b6d78b96d752c5",
+    "scripts/microscopy_runtime_smoke.py": "39d277a5da923643f20b0cb844054843befd2aa122a4f744e6cca01753641498"
   }
 }
